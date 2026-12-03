@@ -1,0 +1,32 @@
+﻿{% extends 'core/base.html' %}
+
+{% block title %}Автомобили{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Автомобили клиентов</h1>
+
+<div class="row">
+    {% for car in cars %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ car.brand }} {{ car.model }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ car.license_plate }}</h6>
+                    <p class="card-text">
+                        <strong>Год:</strong> {{ car.year }}<br>
+                        <strong>VIN:</strong> {{ car.vin }}<br>
+                        <strong>Клиент:</strong> {{ car.client.full_name }}
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <a href="{% url 'car_detail' car.pk %}" class="btn btn-outline-primary w-100">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">Автомобилей пока нет.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

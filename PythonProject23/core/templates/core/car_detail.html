@@ -1,0 +1,36 @@
+﻿{% extends 'core/base.html' %}
+
+{% block title %}{{ car.brand }} {{ car.model }}{% endblock %}
+
+{% block content %}
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h3 class="mb-0">{{ car.brand }} {{ car.model }} ({{ car.license_plate }})</h3>
+    </div>
+    <div class="card-body">
+        <p><strong>VIN:</strong> {{ car.vin }}</p>
+        <p><strong>Год выпуска:</strong> {{ car.year }}</p>
+        <p><strong>Владелец:</strong> {{ car.client.full_name }} ({{ car.client.phone }})</p>
+    </div>
+</div>
+
+<h3>История заказов</h3>
+<div class="list-group mb-4">
+    {% for order in car.orders.all %}
+        <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-1">Заказ №{{ order.id }}</h5>
+                <small class="text-muted">Дата: {{ order.date_in|date:"d.m.Y" }}</small>
+            </div>
+            <div>
+                <span class="badge bg-info text-dark me-2">{{ order.get_status_display }}</span>
+                <span class="badge bg-secondary">{{ order.total_sum }} ₽</span>
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-warning">У этого автомобиля еще нет заказов.</div>
+    {% endfor %}
+</div>
+
+<a href="{% url 'car_list' %}" class="btn btn-secondary">← Назад к списку</a>
+{% endblock %}

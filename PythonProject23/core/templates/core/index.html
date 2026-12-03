@@ -1,0 +1,14 @@
+﻿{% extends 'core/base.html' %}
+
+{% block title %}Главная - Автосервис{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Добро пожаловать в Автосервис</h1>
+        <p class="col-md-8 fs-4">Система управления заказ-нарядами и автомобилями.</p>
+        <a href="{% url 'car_list' %}" class="btn btn-primary btn-lg">Список авто</a>
+        <a href="{% url 'order_create' %}" class="btn btn-success btn-lg">Создать заказ</a>
+    </div>
+</div>
+{% endblock %}

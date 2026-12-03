@@ -1,0 +1,54 @@
+﻿{% extends 'core/base.html' %}
+{% load autoservice_tags %}
+
+{% block title %}Заказ-наряды{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Заказ-наряды</h1>
+    <a href="{% url 'order_create' %}" class="btn btn-success">+ Создать заказ</a>
+</div>
+
+<div class="alert alert-info">
+    Всего заказ-нарядов в системе: <strong>{% total_orders %}</strong>
+</div>
+
+<div class="mb-4">
+    <span class="me-2 fw-bold">Фильтр по статусу:</span>
+    <div class="btn-group">
+        <a href="?status=" class="btn btn-outline-secondary {% if not current_status %}active{% endif %}">Все</a>
+        <a href="?status=new" class="btn btn-outline-primary {% if current_status == 'new' %}active{% endif %}">Новые</a>
+        <a href="?status=in_progress" class="btn btn-outline-warning {% if current_status == 'in_progress' %}active{% endif %}">В работе</a>
+        <a href="?status=done" class="btn btn-outline-success {% if current_status == 'done' %}active{% endif %}">Выполненные</a>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover bg-white shadow-sm rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>№</th>
+                <th>Автомобиль</th>
+                <th>Статус</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.car }}</td>
+                    <td>
+                        {% if order.status == 'new' %}<span class="badge bg-primary">Новый</span>
+                        {% elif order.status == 'in_progress' %}<span class="badge bg-warning text-dark">В работе</span>
+                        {% else %}<span class="badge bg-success">Выполнен</span>{% endif %}
+                    </td>
+                    <td>{{ order.total_sum|rubles }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4" class="text-center">Заказов не найдено.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
