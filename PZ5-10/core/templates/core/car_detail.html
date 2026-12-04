@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>{{ car.brand }} {{ car.model }}</h1>
+<p>Госномер: {{ car.license_plate }} | VIN: {{ car.vin }} | Владелец: {{ car.client.full_name }}</p>
+<hr>
+<h3>Заказы:</h3>
+<ul>
+    {% for order in car.orders.all %}
+        <li>Заказ №{{ order.id }} - {{ order.get_status_display }} - {{ order.total_sum }} руб.</li>
+    {% empty %}
+        <li>Нет заказов</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'car_list' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}

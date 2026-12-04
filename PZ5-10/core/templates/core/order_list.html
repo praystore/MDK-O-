@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+{% load autoservice_tags %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Заказ-наряды</h1>
+    <a href="{% url 'order_create' %}" class="btn btn-success">+ Создать</a>
+</div>
+<div class="alert alert-info">Всего заказов: <strong>{% total_orders %}</strong></div>
+
+<form method="get" class="card card-body mb-4 shadow-sm">
+    <div class="row g-3">
+        <div class="col-md-3">{{ form.q }}</div>
+        <div class="col-md-3">{{ form.status }}</div>
+        <div class="col-md-2">{{ form.date_from }}</div>
+        <div class="col-md-2">{{ form.date_to }}</div>
+        <div class="col-md-2 d-grid"><button type="submit" class="btn btn-primary">Фильтр</button></div>
+    </div>
+</form>
+
+<table class="table table-hover bg-white shadow-sm">
+    <thead class="table-dark"><tr><th>№</th><th>Авто</th><th>Клиент</th><th>Статус</th><th>Сумма</th><th>Действия</th></tr></thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td><td>{{ order.car }}</td><td>{{ order.car.client.full_name }}</td>
+            <td>{{ order.get_status_display }}</td><td>{{ order.total_sum|rubles }}</td>
+            <td>
+                <a href="{% url 'order_edit' order.pk %}" class="btn btn-sm btn-warning">Ред.</a>
+                <a href="{% url 'order_delete' order.pk %}" class="btn btn-sm btn-danger">Удал.</a>
+            </td>
+        </tr>
+        {% empty %}<tr><td colspan="6" class="text-center">Ничего не найдено.</td></tr>{% endfor %}
+    </tbody>
+</table>
+
+{% if is_paginated %}
+<nav><ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}">Назад</a></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}">Вперед</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock %}

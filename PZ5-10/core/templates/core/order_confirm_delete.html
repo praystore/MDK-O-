@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Удалить заказ №{{ object.id }}?</h1>
+<p>Автомобиль: {{ object.car }}</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Да, удалить</button>
+    <a href="{% url 'order_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

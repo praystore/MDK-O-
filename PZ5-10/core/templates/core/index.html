@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+    <h1 class="display-5 fw-bold">Добро пожаловать в Автосервис</h1>
+    <a href="{% url 'car_list' %}" class="btn btn-primary btn-lg">Автомобили</a>
+    <a href="{% url 'order_list' %}" class="btn btn-success btn-lg">Заказ-наряды</a>
+</div>
+{% endblock %}
